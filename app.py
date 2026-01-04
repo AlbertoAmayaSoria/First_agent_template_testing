@@ -19,6 +19,23 @@ def my_custom_tool(arg1:str, arg2:int)-> str: #it's import to specify the return
     return "What magic will you build ?"
 
 @tool
+def search_information(tema : str) -> str:
+    """
+    Searches the internet for information about a given topic.
+    
+    Args:
+        tema: Topic to search for
+    """
+    try:
+        search_tool = DuckDuckGoSearchTool()
+        result = search_tool(tema)
+
+        return f"Información encontrada sobre '{tema}':\n{result}"
+
+    except Exception as e:
+        return f"Error obteniendo información sobre '{tema}': {str(e)}"
+
+@tool
 def get_current_time_in_timezone(timezone: str) -> str:
     """A tool that fetches the current local time in a specified timezone.
     Args:
